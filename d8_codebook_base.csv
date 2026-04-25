@@ -1,0 +1,114 @@
+var_index,variable_name,old_new_status_raw,version_tag,variable_domain
+1,Start Date,NA,SHARED,metadata
+2,End Date,NA,SHARED,metadata
+3,Progress,NA,SHARED,metadata
+4,Duration (in seconds),NA,SHARED,metadata
+5,Finished,NA,SHARED,metadata
+6,Recorded Date,NA,SHARED,metadata
+7,Response ID,NA,SHARED,metadata
+8,Distribution Channel,NA,SHARED,metadata
+9,User Language,NA,SHARED,metadata
+10,Q_RecaptchaScore,NA,SHARED,metadata
+11,Consent,NA,SHARED,NA
+12,Gender,NA,SHARED,demographic
+13,Age,NA,SHARED,demographic
+14,Hispanic,NA,SHARED,demographic
+15,Race,NA,SHARED,demographic
+16,Race-Text,NA,SHARED,demographic
+17,SexIdentity,OLD,OLD,demographic
+18,SexIdentity-Text,OLD,OLD,demographic
+19,Country,NA,SHARED,demographic
+20,State,NA,SHARED,demographic
+21,Background,NA,SHARED,demographic
+22,Political,OLD,OLD,demographic
+23,Low Income/Free Reduced Lunch,NEW/BLENDED,NEW,demographic
+24,Parents college,NA,SHARED,demographic
+25,Drug Policy,NEW,NEW,NA
+26,Heard of D8 ?,NA,SHARED,NA
+27,Is D8 Legal,NA,SHARED,NA
+28,Should D8 be legal,NA,SHARED,NA
+29,D8 does not get you high,NA,SHARED,NA
+30,Delta-8 THC  and CBD produce the same effects.,NEW,NEW,NA
+31,D8 is the same thing as CBD,OLD,OLD,NA
+32,D8 is just as strong as D9,NEW,NEW,NA
+33,Have you ever used D8 ?,NA,SHARED,NA
+34,Do you currently use Delta-8 THC?,NA,SHARED,NA
+35,How often do you use D8 ?,NA,SHARED,NA
+36,Preferred way to use D8 ? - Selected Choice,NA,SHARED,NA
+37,What is your preferred way to use D8 ?- Other - Text,NA,SHARED,NA
+38,What is the main reason you first tried D8 ? (Select all that apply) - Selected Choice,NA,SHARED,NA
+39,What is the main reason you first tried D8 ? (Select all that apply)- Other - Text,NA,SHARED,NA
+40,What is the main reason you continue to use D8 ? (select all that apply) - Selected Choice,NA,SHARED,NA
+41,What is the main reason you continue to use D8 ? (select all that apply)- Other - Text,NA,SHARED,NA
+42,Where do you usually obtain or purchase D8 ? (Select all that apply) - Selected Choice,NA,SHARED,NA
+43,Where do you usually obtain or purchase D8 ? (Select all that apply)- Other - Text,NA,SHARED,NA
+44,"Do you usually use D8  by itself, or with other substances (select all that apply) - Selected Choice",NA,SHARED,NA
+45,D8  by itself or with other  (select all that apply) - Not by itself - with other substances - Text,NA,SHARED,NA
+46,Do you feel 'high' when using D8 ?,NA,SHARED,NA
+47,altered sense of time,NA,SHARED,NA
+48,difficulty concentrating or remembering when actively using D8,NA,SHARED,NA
+49,difficulty concentrating or remembering after you have used D8 ?,NA,SHARED,NA
+50,Anxiety,NA,SHARED,NA
+51,Euphoria,NA,SHARED,NA
+52,paranoia,NA,SHARED,NA
+53,relaxation,NA,SHARED,NA
+54,confusion,NA,SHARED,NA
+55,vision or visual perception,NA,SHARED,NA
+56,disruptions to your sense of balance,NA,SHARED,NA
+57,disruptions to your sense of hearing,NA,SHARED,NA
+58,disruptions to your sense of smell or taste,NA,SHARED,NA
+59,spiritual or religious experience,NA,SHARED,NA
+60,feelings of anger or violence,NA,SHARED,NA
+61,laughter or amusement,NA,SHARED,NA
+62,sadness or depression,NA,SHARED,NA
+63,creativity,NA,SHARED,NA
+64,Twitching,NA,SHARED,NA
+65,Nausea,NA,SHARED,NA
+66,Tiredness,NA,SHARED,NA
+67,Hunger,NA,SHARED,NA
+68,"Gastrointestinal issues (stomach ache, diarrhea, etc)",NA,SHARED,NA
+69,Vomiting,NA,SHARED,NA
+70,Dry mouth,NA,SHARED,NA
+71,Rapid heart rate,NA,SHARED,NA
+72,Slowed heart rate,NA,SHARED,NA
+73,Slowed reaction times,NA,SHARED,NA
+74,Memory loss,NA,SHARED,NA
+75,Red eyes,NA,SHARED,NA
+76,Seizure-like symptoms,NA,SHARED,NA
+77,Other,NA,SHARED,NA
+78,Other - Text,NA,SHARED,NA
+79,Why have you not tried D8 ? (select all that apply) - Selected Choice,NA,SHARED,NA
+80,Why have you not tried D8 ? (select all that apply)- Other - Text,NA,SHARED,NA
+81,Do you plan to use D8  in the future?,NA,SHARED,NA
+82,Why are you considering using D8  in the future? - Selected Choice,NA,SHARED,NA
+83,Why are you considering using D8  in the future?- Other - Text,NA,SHARED,NA
+84,Have you ever heard of D9 ?,NA,SHARED,NA
+85,Have you ever used D9 ?,NA,SHARED,NA
+86,How do you prefer to use D9 ? - Selected Choice,NA,SHARED,NA
+87,How do you prefer to use D9 ?- Other - Text,NA,SHARED,NA
+88,Do you plan to use D9  in the future?,NA,SHARED,NA
+89,How often do you use D9 ?,NA,SHARED,NA
+90,What is the main reason you first tried D9 ? (select all that apply) - Selected Choice,NA,SHARED,NA
+91,What is the main reason you first tried D9 ? (select all that apply)- Other - Text,NA,SHARED,NA
+92,What is the main reason you continue to use D9 ? (select all that apply) - Selected Choice,NA,SHARED,NA
+93,What is the main reason you continue to use D9 ? (select all that apply)- Other - Text,NA,SHARED,NA
+94,Why have you not tried D9 ? (select all that apply) - Selected Choice,NA,SHARED,NA
+95,Why have you not tried D9 ? (select all that apply)- Other - Text,NA,SHARED,NA
+96,Do you prefer D8  over D9 ?,NA,SHARED,NA
+97,How do you think D8  compares to D9  in the intensity or strength of its effects?,NA,SHARED,NA
+98,How do you think D8 compares to D9  in the duration of effects?,NA,SHARED,NA
+99,D8 is safer/healthier than D9 .,NA,SHARED,NA
+100,Using D8 is more socially acceptable than using D9,NA,SHARED,NA
+101,D9 should be completely legal for people over the age of 18,NA,SHARED,NA
+102,Is D9  legal in the state in which you currently reside?,NA,SHARED,NA
+103,Please indicate how much you agree with the following statements - Delta-8 THC is legal in all 50 states,NEW,NEW,NA
+104,Please indicate how much you agree with the following statements - Delta-8 THC is completely safe and has no risks or side effects,NEW,NEW,NA
+105,Please indicate how much you agree with the following statements - You cannot fail a drug test after using Delta-8 THC,NEW,NEW,NA
+106,Please indicate how much you agree with the following statements - Delta-8 THC is a natural compound and not synthetic in any way.,NEW,NEW,NA
+107,Please indicate how much you agree with the following statements - Delta-8 THC is a gateway drug that leads to harder substance use.,NEW,NEW,NA
+108,"Of the reasons you selected why you first tried Delta-8 THC, which is the most important? - Selected Choice",NEW,NEW,NA
+109,"Of the reasons you selected why you first tried Delta-8 THC, which is the most important? - Other - Text",NEW,NEW,NA
+110,What are your reasons for continuing to use Delta-8 THC? (Select all that apply) - Other (please specify) - Text,NEW,NEW,NA
+111,"Of the reasons you selected regarding why you continue to use Delta-8 THC, which is the most important? (Select one) - Selected Choice",NEW,NEW,NA
+112,"Of the reasons you selected regarding why you continue to use Delta-8 THC, which is the most important? (Select one) - Other (please specify) - Text",NEW,NEW,NA
+113,Q373_10,?,NEW,NA

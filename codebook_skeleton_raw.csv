@@ -1,0 +1,114 @@
+var_index,variable_name,old_new_status
+1,Start Date,NA
+2,End Date,NA
+3,Progress,NA
+4,Duration (in seconds),NA
+5,Finished,NA
+6,Recorded Date,NA
+7,Response ID,NA
+8,Distribution Channel,NA
+9,User Language,NA
+10,Q_RecaptchaScore,NA
+11,Consent,NA
+12,Gender,NA
+13,Age,NA
+14,Hispanic,NA
+15,Race,NA
+16,Race-Text,NA
+17,SexIdentity,OLD
+18,SexIdentity-Text,OLD
+19,Country,NA
+20,State,NA
+21,Background,NA
+22,Political,OLD
+23,Low Income/Free Reduced Lunch,NEW/BLENDED
+24,Parents college,NA
+25,Drug Policy,NEW
+26,Heard of D8 ?,NA
+27,Is D8 Legal,NA
+28,Should D8 be legal,NA
+29,D8 does not get you high,NA
+30,Delta-8 THC  and CBD produce the same effects.,NEW
+31,D8 is the same thing as CBD,OLD
+32,D8 is just as strong as D9,NEW
+33,Have you ever used D8 ?,NA
+34,Do you currently use Delta-8 THC?,NA
+35,How often do you use D8 ?,NA
+36,Preferred way to use D8 ? - Selected Choice,NA
+37,What is your preferred way to use D8 ?- Other - Text,NA
+38,What is the main reason you first tried D8 ? (Select all that apply) - Selected Choice,NA
+39,What is the main reason you first tried D8 ? (Select all that apply)- Other - Text,NA
+40,What is the main reason you continue to use D8 ? (select all that apply) - Selected Choice,NA
+41,What is the main reason you continue to use D8 ? (select all that apply)- Other - Text,NA
+42,Where do you usually obtain or purchase D8 ? (Select all that apply) - Selected Choice,NA
+43,Where do you usually obtain or purchase D8 ? (Select all that apply)- Other - Text,NA
+44,"Do you usually use D8  by itself, or with other substances (select all that apply) - Selected Choice",NA
+45,D8  by itself or with other  (select all that apply) - Not by itself - with other substances - Text,NA
+46,Do you feel 'high' when using D8 ?,NA
+47,altered sense of time,NA
+48,difficulty concentrating or remembering when actively using D8,NA
+49,difficulty concentrating or remembering after you have used D8 ?,NA
+50,Anxiety,NA
+51,Euphoria,NA
+52,paranoia,NA
+53,relaxation,NA
+54,confusion,NA
+55,vision or visual perception,NA
+56,disruptions to your sense of balance,NA
+57,disruptions to your sense of hearing,NA
+58,disruptions to your sense of smell or taste,NA
+59,spiritual or religious experience,NA
+60,feelings of anger or violence,NA
+61,laughter or amusement,NA
+62,sadness or depression,NA
+63,creativity,NA
+64,Twitching,NA
+65,Nausea,NA
+66,Tiredness,NA
+67,Hunger,NA
+68,"Gastrointestinal issues (stomach ache, diarrhea, etc)",NA
+69,Vomiting,NA
+70,Dry mouth,NA
+71,Rapid heart rate,NA
+72,Slowed heart rate,NA
+73,Slowed reaction times,NA
+74,Memory loss,NA
+75,Red eyes,NA
+76,Seizure-like symptoms,NA
+77,Other,NA
+78,Other - Text,NA
+79,Why have you not tried D8 ? (select all that apply) - Selected Choice,NA
+80,Why have you not tried D8 ? (select all that apply)- Other - Text,NA
+81,Do you plan to use D8  in the future?,NA
+82,Why are you considering using D8  in the future? - Selected Choice,NA
+83,Why are you considering using D8  in the future?- Other - Text,NA
+84,Have you ever heard of D9 ?,NA
+85,Have you ever used D9 ?,NA
+86,How do you prefer to use D9 ? - Selected Choice,NA
+87,How do you prefer to use D9 ?- Other - Text,NA
+88,Do you plan to use D9  in the future?,NA
+89,How often do you use D9 ?,NA
+90,What is the main reason you first tried D9 ? (select all that apply) - Selected Choice,NA
+91,What is the main reason you first tried D9 ? (select all that apply)- Other - Text,NA
+92,What is the main reason you continue to use D9 ? (select all that apply) - Selected Choice,NA
+93,What is the main reason you continue to use D9 ? (select all that apply)- Other - Text,NA
+94,Why have you not tried D9 ? (select all that apply) - Selected Choice,NA
+95,Why have you not tried D9 ? (select all that apply)- Other - Text,NA
+96,Do you prefer D8  over D9 ?,NA
+97,How do you think D8  compares to D9  in the intensity or strength of its effects?,NA
+98,How do you think D8 compares to D9  in the duration of effects?,NA
+99,D8 is safer/healthier than D9 .,NA
+100,Using D8 is more socially acceptable than using D9,NA
+101,D9 should be completely legal for people over the age of 18,NA
+102,Is D9  legal in the state in which you currently reside?,NA
+103,Please indicate how much you agree with the following statements - Delta-8 THC is legal in all 50 states,NEW
+104,Please indicate how much you agree with the following statements - Delta-8 THC is completely safe and has no risks or side effects,NEW
+105,Please indicate how much you agree with the following statements - You cannot fail a drug test after using Delta-8 THC,NEW
+106,Please indicate how much you agree with the following statements - Delta-8 THC is a natural compound and not synthetic in any way.,NEW
+107,Please indicate how much you agree with the following statements - Delta-8 THC is a gateway drug that leads to harder substance use.,NEW
+108,"Of the reasons you selected why you first tried Delta-8 THC, which is the most important? - Selected Choice",NEW
+109,"Of the reasons you selected why you first tried Delta-8 THC, which is the most important? - Other - Text",NEW
+110,What are your reasons for continuing to use Delta-8 THC? (Select all that apply) - Other (please specify) - Text,NEW
+111,"Of the reasons you selected regarding why you continue to use Delta-8 THC, which is the most important? (Select one) - Selected Choice",NEW
+112,"Of the reasons you selected regarding why you continue to use Delta-8 THC, which is the most important? (Select one) - Other (please specify) - Text",NEW
+113,Q373_10,?

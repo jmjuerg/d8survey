@@ -1,0 +1,201 @@
+---
+title: "Newly Merged D8 survey data"
+author: "Jennifer McGee"
+date: "2025-06-17"
+output: html_document
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+```{r setup, include=FALSE}
+library(tidyverse)   # ggplot2, dplyr, etc.
+library(janitor)     # tabyl(), clean_names()
+library(readr)       # read_csv(), write_csv()
+library(psych)       # describe(), alpha(), factor analysis
+library(car)         # recode(), vif(), linearHypothesis()
+library(broom)       # tidy model output (for regressions/ANOVA)
+library(effects)     # plot effects from models
+library(sjPlot)      # sjt.* functions for model/table output
+library(gt)          # clean, customizable tables
+library(knitr)       # kable()
+library(gtsummary)   # medical-style summary tables
+library(ggpubr)      # easy ggplot publication-style plots
+library(ggthemes)    # custom themes
+library(patchwork)   # combine ggplots
+library(cowplot)     # more plot arrangements
+library(forcats)     # manipulate factor levels
+library(labelled)    # handle variable labels from SPSS or Qualtrics
+library(rlang)       # non-standard evaluation for programming
+
+```
+
+# Load and clean the data
+```{r load-and-filter-data}
+# Read in data
+data_raw <- read_csv("d8 survey merged 2.csv")
+
+# Clean and prepare key variables
+data_step1 <- data_raw %>%
+  mutate(
+    Age = suppressWarnings(as.numeric(Age)),
+    consent_clean = str_to_lower(Consent),
+    channel_clean = str_to_lower(`Distribution Channel`)
+  )
+
+# Step 1: Count and remove preview responses
+n_preview <- sum(data_step1$channel_clean == "preview", na.rm = TRUE)
+data_step2 <- data_step1 %>%
+  filter(channel_clean != "preview")
+
+# Step 2: Count and remove those who did not consent
+n_no_consent <- sum(data_step2$consent_clean == "no, i do not consent", na.rm = TRUE)
+data_step3 <- data_step2 %>%
+  filter(consent_clean != "no, i do not consent")
+
+# Step 3: Count and remove those under 18 or with missing age
+n_under18 <- sum(data_step3$Age < 18, na.rm = TRUE)
+n_missing_age <- sum(is.na(data_step3$Age))
+data_clean <- data_step3 %>%
+  filter(!is.na(Age), Age >= 18)
+
+# Final counts
+n_initial <- nrow(data_raw)
+n_retained <- nrow(data_clean)
+
+# Print summary
+cat("Initial responses:", n_initial, "\n")
+cat("Removed preview responses:", n_preview, "\n")
+cat("Removed due to no consent:", n_no_consent, "\n")
+cat("Removed under age 18:", n_under18, "\n")
+cat("Removed due to missing age:", n_missing_age, "\n")
+cat("Final retained participants:", n_retained, "\n")
+
+# Clean Variable Background 
+data_clean <- data_clean %>%
+  mutate(
+    Background = case_when(
+      str_detect(Background, regex("rural", ignore_case = TRUE)) ~ "Rural",
+      str_detect(Background, regex("suburban", ignore_case = TRUE)) ~ "Suburban",
+      str_detect(Background, regex("urban", ignore_case = TRUE)) ~ "Urban",
+      TRUE ~ Background  # keep unchanged if it doesn't match any
+    )
+  )
+# Standardize IDK responses
+data_clean <- data_clean %>%
+  mutate(across(
+    where(is.character),
+    ~str_replace_all(., fixed("I don't know"), "Not sure")
+  ))
+data_clean <- data_clean %>%
+  mutate(across(
+    where(is.character),
+    ~str_replace_all(., regex("^i.?m not sure$|^maybe$", ignore_case = TRUE), "Not sure")
+  ))
+
+# Universal factor ordering
+data_clean <- data_clean %>%
+  mutate(across(
+    where(is.character),
+    ~factor(., levels = c("Yes", "No", "Not sure"), ordered = TRUE)
+  ))
+
+# Grouping usage variables
+data_clean <- data_clean %>%
+  mutate(`How often do you use D8 ?` = case_when(
+    str_detect(`How often do you use D8 ?`, "every day|daily") ~ "Daily",
+    str_detect(`How often do you use D8 ?`, "once a week|few times a week|2-3|several") ~ "Weekly",
+    str_detect(`How often do you use D8 ?`, "monthly|few times a month") ~ "Monthly",
+    str_detect(`How often do you use D8 ?`, "less|rare") ~ "Rarely",
+    TRUE ~ `How often do you use D8 ?`
+  ))
+
+```
+### Demographics table
+```{r table-demographics-basic}
+library(gtsummary)
+
+table_demo_basic <- data_clean %>%
+  select(Age, Gender, Hispanic, Race) %>%
+  tbl_summary(
+    statistic = list(
+      all_continuous() ~ "{mean} ({sd})",
+      all_categorical() ~ "{n} ({p}%)"
+    ),
+    missing = "no"
+  ) %>%
+  modify_caption("**Table 1. Participant Demographics: Age, Gender, Hispanic Identity, and Race**") %>%
+  as_gt()
+
+table_demo_basic
+```
+
+### 2. **Geographic Background: Country and State**
+
+```{r table-demographics-location}
+table_demo_geo <- data_clean %>%
+  select(Country, State) %>%
+  tbl_summary(
+    statistic = list(all_categorical() ~ "{n} ({p}%)"),
+    missing = "no"
+  ) %>%
+  modify_caption("**Table 2. Participant Location: Country and State**") %>%
+  as_gt()
+
+table_demo_geo
+```
+
+### 3. **Socioeconomic Background**
+
+```{r table-demographics-ses}
+table_demo_ses <- data_clean %>%
+  select(`Background`, `Parents college`, `Low Income/Free Reduced Lunch`) %>%
+  tbl_summary(
+    statistic = list(all_categorical() ~ "{n} ({p}%)"),
+    missing = "no"
+  ) %>%
+  modify_caption("**Table 3. Socioeconomic Background**") %>%
+  as_gt()
+
+table_demo_ses
+```
+##```{r wareness and use}
+# --- AWARENESS AND USE OF DELTA-8 THC ---
+
+
+# 1) Specify the variables you *want*
+awareness_vars <- c(
+  "Heard of D8 ?",
+  "Have you ever used D8 ?",
+  "Do you currently use Delta-8 THC?",
+  "How often do you use D8 ?",
+  "Preferred way to use D8 ? - Selected Choice"
+)
+
+# 2) Check what’s missing (prints a helpful message instead of crashing)
+missing_vars <- setdiff(awareness_vars, names(data_clean))
+if (length(missing_vars) > 0) {
+  message("These columns were not found in data_clean:\n- ", paste(missing_vars, collapse = "\n- "))
+}
+
+# 3) Only include the columns that actually exist
+awareness_vars_present <- intersect(awareness_vars, names(data_clean))
+
+awareness_use_tbl <- data_clean |>
+  gtsummary::tbl_summary(
+    include = all_of(awareness_vars_present),
+    type = list(
+      `How often do you use D8 ?` ~ "categorical"
+    ),
+    statistic = all_categorical() ~ "{n} ({p}%)",
+    missing = "ifany"
+  ) |>
+  gtsummary::modify_caption(
+    "Table 4. Awareness and use of Delta-8 THC"
+  ) |>
+  gtsummary::as_gt()
+
+awareness_use_tbl
+
+```

@@ -1,0 +1,518 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={June Delta 8 Survey analysis},
+  pdfauthor={Jennifer McGee},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{June Delta 8 Survey analysis}
+\author{Jennifer McGee}
+\date{2025-06-16}
+
+\begin{document}
+\maketitle
+
+\section{Load and clean the data}\label{load-and-clean-the-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{raw }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"June 16 data.csv"}\NormalTok{, }\AttributeTok{skip =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{clean\_names}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## New names:
+## Rows: 316 Columns: 110
+## -- Column specification
+## -------------------------------------------------------- Delimiter: "," chr
+## (110): Start Date, End Date, Response Type, Progress, Duration (in secon...
+## i Use `spec()` to retrieve the full column specification for this data. i
+## Specify the column types or set `show_col_types = FALSE` to quiet this message.
+## * `Q373 - Do you experience an altered sense of time when using Delta-8 THC?`
+##   -> `Q373 - Do you experience an altered sense of time when using Delta-8
+##   THC?...53`
+## * `Q373 - Do you experience an altered sense of time when using Delta-8 THC?`
+##   -> `Q373 - Do you experience an altered sense of time when using Delta-8
+##   THC?...54`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Initial count}
+\NormalTok{start\_n }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(raw)}
+
+\CommentTok{\# 2. Remove preview/test responses}
+\NormalTok{after\_preview }\OtherTok{\textless{}{-}}\NormalTok{ raw }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{str\_detect}\NormalTok{(}\FunctionTok{tolower}\NormalTok{(response\_type), }\StringTok{"preview"}\NormalTok{))}
+\NormalTok{preview\_n }\OtherTok{\textless{}{-}}\NormalTok{ start\_n }\SpecialCharTok{{-}} \FunctionTok{nrow}\NormalTok{(after\_preview)}
+
+\CommentTok{\# 3. Identify and extract consent column}
+\NormalTok{consent\_col }\OtherTok{\textless{}{-}} \FunctionTok{grep}\NormalTok{(}\StringTok{"do\_you\_agree\_to\_take\_part\_in\_the\_study"}\NormalTok{, }\FunctionTok{names}\NormalTok{(after\_preview), }\AttributeTok{value =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{ignore.case =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{after\_preview}\SpecialCharTok{$}\NormalTok{consent }\OtherTok{\textless{}{-}}\NormalTok{ after\_preview[[consent\_col]]}
+
+\CommentTok{\# 4. Remove ImportID header row if present}
+\NormalTok{after\_consent\_raw }\OtherTok{\textless{}{-}}\NormalTok{ after\_preview }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(consent }\SpecialCharTok{!=} \StringTok{\textquotesingle{}\{"ImportId":"QID304"\}\textquotesingle{}}\NormalTok{)}
+
+\CommentTok{\# 5. Clean and recode consent}
+\NormalTok{after\_consent\_raw }\OtherTok{\textless{}{-}}\NormalTok{ after\_consent\_raw }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{consent\_clean =} \FunctionTok{case\_when}\NormalTok{(}
+    \FunctionTok{str\_starts}\NormalTok{(}\FunctionTok{tolower}\NormalTok{(consent), }\StringTok{"yes"}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Yes"}\NormalTok{,}
+    \FunctionTok{str\_starts}\NormalTok{(}\FunctionTok{tolower}\NormalTok{(consent), }\StringTok{"no"}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"No"}\NormalTok{,}
+    \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}} \ConstantTok{NA\_character\_}
+\NormalTok{  ))}
+
+\CommentTok{\# 6. Keep only those who explicitly consented}
+\NormalTok{after\_consent }\OtherTok{\textless{}{-}}\NormalTok{ after\_consent\_raw }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(consent\_clean }\SpecialCharTok{==} \StringTok{"Yes"}\NormalTok{)}
+
+\CommentTok{\# 7. Remove under{-}18}
+\NormalTok{after\_age }\OtherTok{\textless{}{-}}\NormalTok{ after\_consent }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{str\_detect}\NormalTok{(how\_old\_are\_you, }\StringTok{"ImportId"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{age =} \FunctionTok{as.numeric}\NormalTok{(how\_old\_are\_you)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(age) }\SpecialCharTok{|}\NormalTok{ age }\SpecialCharTok{\textgreater{}=} \DecValTok{18}\NormalTok{)}
+
+\CommentTok{\# Count drops}
+\NormalTok{no\_consent\_n }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(after\_preview) }\SpecialCharTok{{-}} \FunctionTok{nrow}\NormalTok{(after\_consent)}
+\NormalTok{under\_18\_n }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(after\_consent) }\SpecialCharTok{{-}} \FunctionTok{nrow}\NormalTok{(after\_age)}
+\NormalTok{final\_n }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(after\_age)}
+
+\CommentTok{\# Save cleaned data}
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ after\_age}
+
+\CommentTok{\# Summary of sample retention}
+\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{Step =} \FunctionTok{c}\NormalTok{(}\StringTok{"Starting sample"}\NormalTok{, }\StringTok{"Removed: preview"}\NormalTok{, }\StringTok{"Removed: no consent"}\NormalTok{, }\StringTok{"Removed: under 18"}\NormalTok{, }\StringTok{"Final retained"}\NormalTok{),}
+  \AttributeTok{N =} \FunctionTok{c}\NormalTok{(start\_n, preview\_n, no\_consent\_n, under\_18\_n, final\_n)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 5 x 2
+##   Step                    N
+##   <chr>               <int>
+## 1 Starting sample       316
+## 2 Removed: preview       12
+## 3 Removed: no consent    28
+## 4 Removed: under 18      41
+## 5 Final retained        235
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Find the long column name}
+\NormalTok{consent\_col }\OtherTok{\textless{}{-}} \FunctionTok{grep}\NormalTok{(}\StringTok{"do\_you\_agree\_to\_take\_part\_in\_the\_study"}\NormalTok{, }\FunctionTok{names}\NormalTok{(df), }\AttributeTok{value =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{ignore.case =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Rename it}
+\FunctionTok{names}\NormalTok{(df)[}\FunctionTok{names}\NormalTok{(df) }\SpecialCharTok{==}\NormalTok{ consent\_col] }\OtherTok{\textless{}{-}} \StringTok{"consent\_raw"}
+
+\CommentTok{\# Rename key demographic variables if present}
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{rename}\NormalTok{(}
+  \AttributeTok{gender           =}\NormalTok{ which\_of\_the\_following\_best\_describes\_your\_gender\_identity\_selected\_choice,}
+  \AttributeTok{gender\_other     =}\NormalTok{ which\_of\_the\_following\_best\_describes\_your\_gender\_identity\_other\_text,}
+  \AttributeTok{hispanic         =}\NormalTok{ do\_you\_identify\_as\_hispanic\_latino,}
+  \AttributeTok{race             =}\NormalTok{ which\_of\_the\_following\_best\_describes\_your\_race\_selected\_choice,}
+  \AttributeTok{race\_other       =}\NormalTok{ which\_of\_the\_following\_best\_describes\_your\_race\_other\_text,}
+  \AttributeTok{country          =}\NormalTok{ list\_of\_countries,}
+  \AttributeTok{state            =}\NormalTok{ x50\_states\_d\_c\_and\_puerto\_rico,}
+  \AttributeTok{community        =}\NormalTok{ which\_type\_of\_community\_best\_describes\_where\_you\_grew\_up\_select\_one,}
+  \AttributeTok{parent\_college   =}\NormalTok{ did\_your\_parents\_attend\_a\_higher\_education\_institution,}
+  \AttributeTok{free\_lunch       =}\NormalTok{ did\_your\_household\_qualify\_for\_free\_or\_reduced\_price\_lunch\_during\_your\_school\_years}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Gender}
+\NormalTok{gender\_tab }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(gender, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))}
+
+\CommentTok{\# Race}
+\NormalTok{race\_tab }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(race, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))}
+
+\CommentTok{\# Hispanic identity}
+\NormalTok{hispanic\_tab }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(hispanic, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))}
+
+\CommentTok{\# Age summary}
+\NormalTok{age\_summary }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{N =} \FunctionTok{sum}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(age)),}
+    \AttributeTok{Mean =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(age, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\DecValTok{1}\NormalTok{),}
+    \AttributeTok{SD =} \FunctionTok{round}\NormalTok{(}\FunctionTok{sd}\NormalTok{(age, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\DecValTok{1}\NormalTok{),}
+    \AttributeTok{Min =} \FunctionTok{min}\NormalTok{(age, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{Max =} \FunctionTok{max}\NormalTok{(age, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  )}
+
+\CommentTok{\# State (US only)}
+\NormalTok{state\_tab }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(state, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))}
+
+\CommentTok{\# Country (non{-}US)}
+\NormalTok{non\_us\_tab }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{tolower}\NormalTok{(country) }\SpecialCharTok{!=} \StringTok{"united states"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(country, }\AttributeTok{name =} \StringTok{"n"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))}
+
+\CommentTok{\# Background (count responses for each)}
+\NormalTok{background\_counts }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{Community =} \FunctionTok{sum}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(community)),}
+    \AttributeTok{ParentCollege =} \FunctionTok{sum}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(parent\_college)),}
+    \AttributeTok{FreeLunch =} \FunctionTok{sum}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(free\_lunch))}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\AttributeTok{names\_to =} \StringTok{"Variable"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"Responses"}\NormalTok{)}
+
+\CommentTok{\# {-}{-}{-} Output {-}{-}{-}}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{\#\#\# Gender}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Gender}\label{gender}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(gender\_tab)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+gender & n & percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Female & 131 & 55.7 \\
+Male & 88 & 37.4 \\
+Non-Binary & 10 & 4.3 \\
+Prefer not to answer & 3 & 1.3 \\
+Transgender & 3 & 1.3 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# Race}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Race}\label{race}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(race\_tab)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+race & n & percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+American Indian or Alaska Native & 1 & 0.4 \\
+Asian & 52 & 22.1 \\
+Black/African American & 26 & 11.1 \\
+Middle Eastern/Arabian & 7 & 3.0 \\
+More than one race & 4 & 1.7 \\
+Native Hawaiian/Pacific Islander & 2 & 0.9 \\
+Other & 13 & 5.5 \\
+Prefer not to answer & 11 & 4.7 \\
+White/European & 119 & 50.6 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# Hispanic Identity}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Hispanic Identity}\label{hispanic-identity}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(hispanic\_tab)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+hispanic & n & percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No & 162 & 68.9 \\
+Prefer not to answer & 1 & 0.4 \\
+Yes & 72 & 30.6 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# Age Summary}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Age Summary}\label{age-summary}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(age\_summary)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+N & Mean & SD & Min & Max \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+235 & 20.4 & 2.5 & 18 & 30 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# U.S. States}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{U.S. States}\label{u.s.-states}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(state\_tab)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+state & n & percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Alaska & 1 & 0.4 \\
+Arizona & 19 & 8.1 \\
+Arkansas & 1 & 0.4 \\
+California & 40 & 17.0 \\
+Colorado & 1 & 0.4 \\
+Connecticut & 1 & 0.4 \\
+Florida & 7 & 3.0 \\
+Georgia & 80 & 34.0 \\
+I do not reside in the United States & 4 & 1.7 \\
+Illinois & 9 & 3.8 \\
+Indiana & 2 & 0.9 \\
+Kentucky & 1 & 0.4 \\
+Maryland & 4 & 1.7 \\
+Massachusetts & 2 & 0.9 \\
+Michigan & 2 & 0.9 \\
+Minnesota & 4 & 1.7 \\
+Mississippi & 1 & 0.4 \\
+Missouri & 1 & 0.4 \\
+New Jersey & 7 & 3.0 \\
+New York & 8 & 3.4 \\
+North Carolina & 6 & 2.6 \\
+Ohio & 2 & 0.9 \\
+Oregon & 2 & 0.9 \\
+Pennsylvania & 4 & 1.7 \\
+South Carolina & 2 & 0.9 \\
+Tennessee & 6 & 2.6 \\
+Texas & 8 & 3.4 \\
+Vermont & 1 & 0.4 \\
+Virginia & 3 & 1.3 \\
+Wisconsin & 3 & 1.3 \\
+Wyoming & 1 & 0.4 \\
+NA & 2 & 0.9 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# Non{-}U.S. Countries}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Non-U.S. Countries}\label{non-u.s.-countries}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(non\_us\_tab)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+country & n & percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Belarus & 1 & 0.4 \\
+Brazil & 1 & 0.4 \\
+Canada & 4 & 1.7 \\
+China & 4 & 1.7 \\
+Colombia & 2 & 0.9 \\
+Cuba & 1 & 0.4 \\
+Czech Republic & 1 & 0.4 \\
+France & 1 & 0.4 \\
+Ghana & 1 & 0.4 \\
+Hong Kong (S.A.R.) & 2 & 0.9 \\
+India & 2 & 0.9 \\
+Japan & 1 & 0.4 \\
+Mexico & 1 & 0.4 \\
+Singapore & 1 & 0.4 \\
+Spain & 2 & 0.9 \\
+Switzerland & 1 & 0.4 \\
+United Arab Emirates & 1 & 0.4 \\
+United States of America & 204 & 87.2 \\
+Venezuela, Bolivarian Republic of\ldots{} & 1 & 0.4 \\
+Viet Nam & 2 & 0.9 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# Community/Parent College/Free Lunch: Response Counts}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Community/Parent College/Free Lunch: Response
+Counts}\label{communityparent-collegefree-lunch-response-counts}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(background\_counts)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Variable & Responses \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Community & 231 \\
+ParentCollege & 231 \\
+FreeLunch & 230 \\
+\end{longtable}
+
+\end{document}

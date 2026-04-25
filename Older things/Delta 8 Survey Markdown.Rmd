@@ -1,0 +1,100 @@
+---
+title: "Delta-8 Survey Analysis"
+author: "Jennifer McGee"
+date: "2025-06-16"
+output: html_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(janitor)
+library(haven)     # if you're importing from SPSS
+library(readxl)    # if your file is Excel
+library(psych)     # useful for scale analysis
+library(ggplot2)
+library(sjPlot)    # for nice tables and plots
+```
+```{r load-data}
+# For CSV:
+ df <- read_csv("June 16 data.csv")
+```
+## Inspect and clean
+```{r inspect-data}
+glimpse(df)
+df <- clean_names(df)
+summary(df)
+```
+```{r check-missing}
+colSums(is.na(df))
+
+```
+```{r clean-data-final}
+# Load and clean
+df <- read_csv("June 16 data.csv", skip = 1)
+df <- clean_names(df)
+
+# Drop metadata columns
+df <- df %>%
+  select(-start_date, -end_date, -recorded_date, -response_id,
+         -distribution_channel, -user_language)
+
+# Recode age, gender, and usage
+df <- df %>%
+  mutate(
+    age = as.numeric(how_old_are_you),
+    gender = case_when(
+      which_of_the_following_best_describes_your_gender_identity_selected_choice == "1" ~ "Female",
+      which_of_the_following_best_describes_your_gender_identity_selected_choice == "2" ~ "Male",
+      which_of_the_following_best_describes_your_gender_identity_selected_choice == "3" ~ "Non-binary",
+      which_of_the_following_best_describes_your_gender_identity_selected_choice == "4" ~ "Prefer not to say",
+      which_of_the_following_best_describes_your_gender_identity_selected_choice == "5" ~ "Other",
+      TRUE ~ NA_character_
+    ),
+    delta8_ever = if_else(have_you_ever_used_delta_8_thc == "Yes", 1, 0, missing = NA),
+    delta9_ever = if_else(have_you_ever_used_marijuana_delta_9_thc == "Yes", 1, 0, missing = NA)
+  )
+
+# Filter to keep only valid age entries
+df <- df %>% filter(!is.na(age))
+
+```
+
+```{r demographics-summary-fixed}
+# Helper function to get count + percent
+count_percent <- function(vec) {
+  vec <- vec[!is.na(vec) & !grepl("ImportId", vec)]
+  tab <- table(vec)
+  df <- as.data.frame(tab)
+  colnames(df) <- c("Response", "Count")
+  df$Percent <- round(100 * df$Count / sum(df$Count), 1)
+  df
+}
+
+# 1. Age summary
+age_summary <- df %>%
+  filter(!is.na(`how_old_are_you`), !grepl("ImportId", `how_old_are_you`)) %>%
+  mutate(age = as.numeric(`how_old_are_you`)) %>%
+  summarise(
+    N = n(),
+    Mean = round(mean(age, na.rm = TRUE), 2),
+    SD = round(sd(age, na.rm = TRUE), 2),
+    Min = min(age, na.rm = TRUE),
+    Max = max(age, na.rm = TRUE)
+  )
+
+# 1. Gender, Race, Hispanic Identity
+gender_summary <- count_percent(df$`which_of_the_following_best_describes_your_gender_identity_-_selected_choice`)
+race_summary <- count_percent(df$`which_of_the_following_best_describes_your_race_-_selected_choice`)
+hispanic_summary <- count_percent(df$`do_you_identify_as_hispanic_latino`)
+
+# 2. States (top 10) and Countries (non-US)
+state_summary <- df$`50_states,_d.c._and_puerto_rico` %>%
+  na.omit() %>%
+  .[!. %in% c("ImportId")] %>%
+  table() %>%
+  sort(decreasing = TRUE) %>%
+  head(10) %>%
+  as.data.frame()
+
+country_summary <- df$list_of_cou_
+```data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAbElEQVR4Xs2RQQrAMAgEfZgf7W9LAguybljJpR3wEse5JOL3ZObDb4x1loDhHbBOFU6i2Ddnw2KNiXcdAXygJlwE8OFVBHDgKrLgSInN4WMe9iXiqIVsTMjH7z/GhNTEibOxQswcYIWYOR/zAjBJfiXh3jZ6AAAAAElFTkSuQmCC

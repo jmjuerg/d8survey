@@ -1,0 +1,215 @@
+---
+title: "D8: Import and Setup"
+author: "Jennifer McGee"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+editor: visual
+---
+```{r setup}
+library(tidyverse)
+
+knitr::opts_chunk$set(
+echo   = FALSE,
+message = FALSE,
+warning = FALSE
+)
+```
+
+```{r read_and_clean}
+# 1. Read raw CSV and separate metadata rows -----------------------------------
+
+d8_raw <- readr::read_csv(
+  "d8 Survey Merged.csv",
+  col_names = FALSE,
+  na = c("", "NA")
+)
+
+# Row 1: OLD / NEW / NEW/BLENDED tags
+# Row 2: variable names
+
+old_new_row  <- d8_raw[1, ]
+var_name_row <- d8_raw[2, ]
+
+old_new_tags <- old_new_row  |> unlist(use.names = FALSE) |> as.character()
+var_names    <- var_name_row |> unlist(use.names = FALSE) |> as.character()
+
+# Build main data frame: drop first two rows, apply names, make tibble
+d8 <- d8_raw[-c(1, 2), ]
+names(d8) <- var_names
+d8 <- d8 |> dplyr::as_tibble()
+
+# 2. Define metadata + demographic variables -----------------------------------
+
+metadata_vars <- c(
+  "Start Date",
+  "End Date",
+  "Progress",
+  "Duration (in seconds)",
+  "Finished",
+  "Recorded Date",
+  "Response ID",
+  "Distribution Channel",
+  "User Language",
+  "Q_RecaptchaScore"
+)
+
+demographic_vars <- c(
+  "Gender",
+  "Age",
+  "Hispanic",
+  "Race",
+  "Race-Text",
+  "SexIdentity",
+  "SexIdentity-Text",
+  "Country",
+  "State",
+  "Background",
+  "Political",
+  "Low Income/Free Reduced Lunch",
+  "Parents college"
+)
+
+# 3. Build codebook skeleton ---------------------------------------------------
+
+codebook_skeleton <- tibble::tibble(
+  variable_name   = var_names,
+  old_new_status  = old_new_tags
+) |>
+  dplyr::mutate(
+    var_index          = dplyr::row_number(),
+    old_new_status_raw = old_new_status,
+    version_tag        = dplyr::case_when(
+      old_new_status == "OLD" ~ "OLD",
+      old_new_status %in% c("NEW", "NEW/BLENDED", "?") ~ "NEW",
+      TRUE ~ "SHARED"   # shared across both survey versions or metadata
+    ),
+    variable_domain = dplyr::case_when(
+      variable_name %in% metadata_vars    ~ "metadata",
+      variable_name %in% demographic_vars ~ "demographic",
+      TRUE                                ~ NA_character_
+    )
+  ) |>
+  dplyr::select(
+    var_index,
+    variable_name,
+    old_new_status_raw,
+    version_tag,
+    variable_domain
+  )
+
+# 4. Flag preview responses ----------------------------------------------------
+
+d8 <- d8 |>
+  dplyr::mutate(
+    is_preview = stringr::str_detect(
+      `Distribution Channel`,
+      stringr::regex("preview", ignore_case = TRUE)
+    )
+  )
+
+# 5. (Optional) completeness on shared questions ------------------------------
+
+shared_question_vars <- codebook_skeleton |>
+  dplyr::filter(
+    version_tag == "SHARED",
+    !variable_name %in% metadata_vars
+  ) |>
+  dplyr::pull(variable_name)
+
+shared_mat <- d8 |>
+  dplyr::select(dplyr::all_of(shared_question_vars)) |>
+  as.matrix()
+
+n_shared_answered    <- rowSums(!is.na(shared_mat))
+n_shared_total       <- length(shared_question_vars)
+prop_shared_answered <- n_shared_answered / n_shared_total
+
+d8 <- d8 |>
+  dplyr::mutate(
+    n_shared_answered    = n_shared_answered,
+    n_shared_total       = n_shared_total,
+    prop_shared_answered = prop_shared_answered
+  )
+
+# 6. Derive survey_version (OLD / NEW / MIXED / UNKNOWN) ----------------------
+
+old_vars <- codebook_skeleton |>
+  dplyr::filter(version_tag == "OLD") |>
+  dplyr::pull(variable_name)
+
+new_vars <- codebook_skeleton |>
+  dplyr::filter(version_tag == "NEW") |>
+  dplyr::pull(variable_name)
+
+old_mat <- d8 |>
+  dplyr::select(dplyr::all_of(old_vars)) |>
+  as.matrix()
+
+new_mat <- d8 |>
+  dplyr::select(dplyr::all_of(new_vars)) |>
+  as.matrix()
+
+n_old_answered <- rowSums(!is.na(old_mat))
+n_new_answered <- rowSums(!is.na(new_mat))
+
+d8 <- d8 |>
+  dplyr::mutate(
+    n_old_answered = n_old_answered,
+    n_new_answered = n_new_answered,
+    survey_version = dplyr::case_when(
+      n_old_answered > 0 & n_new_answered == 0 ~ "OLD",
+      n_old_answered == 0 & n_new_answered > 0 ~ "NEW",
+      n_old_answered > 0 & n_new_answered > 0 ~ "MIXED",
+      TRUE ~ "UNKNOWN"
+    )
+  )
+
+# 7. Identify substantive (non-metadata, non-demographic) variables -----------
+
+substantive_vars <- codebook_skeleton |>
+  dplyr::filter(
+    !(variable_name %in% metadata_vars),
+    !(variable_name %in% demographic_vars)
+  ) |>
+  dplyr::pull(variable_name)
+
+substantive_mat <- d8 |>
+  dplyr::select(dplyr::all_of(substantive_vars)) |>
+  as.matrix()
+
+answered_substantive <- rowSums(!is.na(substantive_mat)) > 0
+
+# 8. Apply consent + participation + non-preview filters ----------------------
+
+d8 <- d8 |>
+  dplyr::mutate(
+    consented = Consent == "Yes, I understand and consent",
+    answered_substantive = answered_substantive,
+    keep_clean = !is_preview & consented & answered_substantive
+  )
+
+d8_clean <- d8 |>
+  dplyr::filter(keep_clean)
+
+# 9. Export base codebook for inspection --------------------------------------
+
+readr::write_csv(codebook_skeleton, "d8_codebook_base.csv")
+
+# 10. Quick sanity checks ------------------------------------------------------
+
+# survey versions among final kept participants
+d8_clean |>
+  dplyr::count(survey_version)
+
+# high-level counts
+tibble::tibble(
+  n_total_rows   = nrow(d8),
+  n_clean_rows   = nrow(d8_clean),
+  n_preview_rows = sum(d8$is_preview, na.rm = TRUE),
+  n_keep_clean   = sum(d8$keep_clean, na.rm = TRUE)
+)
+
+```
+

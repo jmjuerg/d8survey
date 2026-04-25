@@ -1,0 +1,119 @@
+---
+title: "June Delta 8 Survey analysis"
+author: "Jennifer McGee"
+date: "2025-06-16"
+output:
+  html_document: default
+  pdf_document: default
+---
+```{r, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+```{r setup, include=FALSE}
+library(tidyverse)   # ggplot2, dplyr, etc.
+library(janitor)     # tabyl(), clean_names()
+library(readr)       # read_csv(), write_csv()
+library(psych)       # describe(), alpha(), factor analysis
+library(car)         # recode(), vif(), linearHypothesis()
+library(broom)       # tidy model output (for regressions/ANOVA)
+library(effects)     # plot effects from models
+library(sjPlot)      # sjt.* functions for model/table output
+library(gt)          # clean, customizable tables
+library(knitr)       # kable()
+library(gtsummary)   # medical-style summary tables
+library(ggpubr)      # easy ggplot publication-style plots
+library(ggthemes)    # custom themes
+library(patchwork)   # combine ggplots
+library(cowplot)     # more plot arrangements
+library(forcats)     # manipulate factor levels
+library(labelled)    # handle variable labels from SPSS or Qualtrics
+library(rlang)       # non-standard evaluation for programming
+
+```
+
+# Load and clean the data
+```{r cleaning data}
+# Load raw data
+raw <- read_csv("Correct_Combined_Delta-8_Data.csv", show_col_types = FALSE)
+start_n <- nrow(raw)
+
+# Clean column names FIRST
+raw <- raw %>% clean_names()
+
+# Remove preview responses (status == "Survey Preview")
+after_preview <- raw %>%
+  filter(status != "survey_preview")  # must be lowercase after clean_names()
+
+# Convert "NaN", "nan", or "" in character columns to NA
+after_preview <- after_preview %>%
+  mutate(across(where(is.character), ~ na_if(.x, "NaN"))) %>%
+  mutate(across(where(is.character), ~ na_if(.x, "nan"))) %>%
+  mutate(across(where(is.character), ~ na_if(.x, "")))
+
+# Confirm q304 exists and rename it
+if (!"q304" %in% names(after_preview)) stop("Column `q304` not found.")
+after_preview <- after_preview %>% rename(consent = q304)
+
+# Remove leftover header row
+after_consent_raw <- after_preview %>%
+  filter(consent != '{"ImportId":"QID304"}')
+
+# Clean and recode consent
+after_consent_raw <- after_consent_raw %>%
+  mutate(consent_clean = case_when(
+    str_starts(tolower(consent), "yes") ~ "Yes",
+    str_starts(tolower(consent), "no") ~ "No",
+    TRUE ~ NA_character_
+  ))
+
+# Keep only those who explicitly consented
+after_consent <- after_consent_raw %>%
+  filter(consent_clean == "Yes")
+
+# Clean age and filter under 18
+after_age <- after_consent %>%
+  mutate(age = as.numeric(q2)) %>%
+  filter(!is.na(age) & age >= 18)
+
+# Count drops
+preview_n <- start_n - nrow(after_preview)
+no_consent_n <- nrow(after_preview) - nrow(after_consent)
+under_18_n <- nrow(after_consent) - nrow(after_age)
+final_n <- nrow(after_age)
+
+df <- after_age
+
+tibble(
+  Step = c("Starting sample", "Removed: preview", "Removed: no consent", "Removed: under 18", "Final retained"),
+  N = c(start_n, preview_n, no_consent_n, under_18_n, final_n)
+)
+
+```
+### Demographics Table
+```{r demographics table}
+df %>%
+  select(
+    age = q2,
+    gender = q4,
+    gender_other = q1_5_text,
+    hispanic = q321,
+    race = q3,
+    race_other = q3_8_text
+  ) %>%
+  tbl_summary(
+    label = list(
+      age ~ "Age",
+      gender ~ "Gender",
+      gender_other ~ "Gender (Other Text)",
+      hispanic ~ "Hispanic Identity",
+      race ~ "Race",
+      race_other ~ "Race (Other Text)"
+    ),
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    missing = "ifany",
+    missing_text = "Missing"
+  ) %>%
+  bold_labels()
+
+```
